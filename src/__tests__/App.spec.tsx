@@ -1,6 +1,8 @@
 import '@testing-library/jest-dom'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { axe } from 'jest-axe'
 import * as api from '../api/messaging'
+import ConversationsProvider from '../components/ConversationsProvider'
 import HomePage from '../pages'
 import ConversationPage from '../pages/conversations/[id]'
 import NewConversationPage from '../pages/conversations/new'
@@ -14,6 +16,9 @@ let query = {}
 jest.mock('next/router', () => ({
   useRouter: () => ({ push, query }),
 }))
+
+const renderPage = (page: React.ReactElement) =>
+  render(page, { wrapper: ConversationsProvider })
 
 const writeMessage = async (text: string) => {
   const input = await screen.findByLabelText('Votre message')
@@ -35,7 +40,7 @@ beforeEach(() => {
 
 describe('HomePage', () => {
   it('should display the conversations', async () => {
-    render(<HomePage />)
+    renderPage(<HomePage />)
 
     expect(await screen.findByText('Jeremie')).toBeInTheDocument()
     expect(screen.getByText('Patrick')).toBeInTheDocument()
@@ -44,7 +49,7 @@ describe('HomePage', () => {
 
   it('should display an error, then the conversations after a retry', async () => {
     mockedApi.getConversations.mockRejectedValueOnce(new Error('Error 503'))
-    render(<HomePage />)
+    renderPage(<HomePage />)
 
     fireEvent.click(await screen.findByRole('button', { name: 'Réessayer maintenant' }))
 
@@ -55,7 +60,7 @@ describe('HomePage', () => {
 
 describe('ConversationPage', () => {
   it('should display the messages', async () => {
-    render(<ConversationPage />)
+    renderPage(<ConversationPage />)
 
     expect(await screen.findByText(/premier message/)).toBeInTheDocument()
     expect(screen.getByText(/troisième message/)).toBeInTheDocument()
@@ -63,7 +68,7 @@ describe('ConversationPage', () => {
 
   it('should send a message and empty the field', async () => {
     mockedApi.sendMessage.mockResolvedValue({ id: 10 })
-    render(<ConversationPage />)
+    renderPage(<ConversationPage />)
 
     const input = await writeMessage('  Bonjour  ')
 
@@ -75,7 +80,7 @@ describe('ConversationPage', () => {
 
   it('should keep the text when the message is not sent', async () => {
     mockedApi.sendMessage.mockRejectedValue(new Error('Error 503'))
-    render(<ConversationPage />)
+    renderPage(<ConversationPage />)
 
     const input = await writeMessage('Bonjour')
 
@@ -96,7 +101,7 @@ describe('ConversationPage', () => {
         lastMessageTimestamp: 1625648667,
       },
     ])
-    render(<ConversationPage />)
+    renderPage(<ConversationPage />)
 
     expect(await screen.findByText('Cette conversation n’existe pas')).toBeInTheDocument()
     expect(mockedApi.getMessages).not.toHaveBeenCalled()
@@ -115,7 +120,7 @@ describe('NewConversationPage', () => {
 
   it('should create a conversation and open it', async () => {
     mockedApi.createConversation.mockResolvedValue({ id: 5 })
-    render(<NewConversationPage />)
+    renderPage(<NewConversationPage />)
 
     await clickOnUser('Nathalie')
 
@@ -123,7 +128,7 @@ describe('NewConversationPage', () => {
   })
 
   it('should open the existing conversation', async () => {
-    render(<NewConversationPage />)
+    renderPage(<NewConversationPage />)
 
     await clickOnUser('Elodie')
 

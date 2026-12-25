@@ -43,6 +43,7 @@ export default function NewConversationPage() {
         recipientNickname: user.nickname,
         lastMessageTimestamp: Math.floor(Date.now() / 1000),
       })
+      await refresh()
       router.push(`/conversations/${id}`)
     } catch {
       setHasCreateError(true)

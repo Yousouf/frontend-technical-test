@@ -1,71 +1,75 @@
-# Context :
-
-At leboncoin, our users can share messages about a transaction, or ask for informations about any products.
-
-Your job is to create the interface to consult those messages.
-The interface needs to work on both desktop & mobile devices.
-
-In addition to your code, a README explaining your thought process and your choices would be appreciated.
-
-# Exercise :
-
-- Display a list of all the conversations
-- Allow the user to select a conversation
-  - Inside the conversation, there is a list of all the messages between these two users.
-  - As a user, you can type and send new messages in this conversation
-
-**As your application can be used by millions of users, make sure to provide some robust safety guards.**
-
-### Sketches :
-
-Obvisouly, it is up to you to make something nice and pretty, you are free to design it the way you like. The sketches are here to give you an idea on how it should look.
-
-<details>
-  <summary>Click to see the sketches</summary>
-  
-Mobile list :
-
-![](./sketches/list-mobile.jpg)
-
-Desktop list :
-
-![](./sketches/list-desktop.jpg)
-
-Mobile conversation :
-
-![](./sketches/conv-mobile.jpg)
-
-Desktop conversation :
-
-![](./sketches/conv-desktop.jpg)
-
-</details>
-
-### API :
-
-You can find the API swagger file in `docs/api-swagger.yaml`.
-
-For a better readibility, you can view it on [https://leboncoin.tech/frontend-technical-test/](https://leboncoin.tech/frontend-technical-test/).
-
----
-
-## Bonus 1 :
-
-We provide some conversation samples, but can you improve the app so the user can now create new conversations ?
-
-## Bonus 2 :
-
-Our infrastructure is a bit shaky.. Sometimes the servers are crashing. “It’s not you, it’s me”, but maybe you can display something nice to warn the user and handle it gracefully.
-
-## Do you want to make the app even better ?
-
-Feel free to make as many improvements as you like.
-We love creativity and technical challenges.
-
-If you are out of ideas, here are some thoughts :
-
-- As we want to reach our users anywhere, we need to make sure the app is performing well. What can you do to make it really fast ?
-
-- Our goal is to support everybody in the country, including people with disabilities. As a good citizen and a good developer, can you make sure the app is accessible for everyone ?
-
-- We all love to relax after a hard day’s work. It would be a shame if we didn’t feel confident enough about the upcoming automatic deployment. Are you sure everything has been tested thoroughly ?
+# Messagerie leboncoin
+ 
+Lire ses conversations, envoyer des messages et démarrer de nouvelles conversations, sur ordinateur et mobile.
+ 
+## Lancer le projet
+ 
+```sh
+npm ci
+npm run start-server   # API sur le port 3005
+npm run dev            # http://localhost:3000
+npm test
+```
+## Organisation du code
+ 
+- `src/pages` : accueil, conversation et nouvelle conversation
+- `src/components` : l'interface
+- `src/hooks` : le chargement des données
+- `src/api` : tous les appels à l'API
+- `src/utils` : les dates et le contact d'une conversation
+ 
+## Mes choix
+ 
+- **Design** : sur ordinateur, la liste et la conversation sont côte à côte. Sur mobile, ce sont deux écrans, comme dans les sketches.
+- **Données** : un petit hook `useFetch` charge les données, gère les erreurs et actualise régulièrement. Il y a peu de requêtes, donc je n'ai pas ajouté de librairie.
+- **Styles** : les CSS Modules, déjà présents dans le projet.
+- **Langue** : l'interface est en français, comme les données.
+ 
+## Protections
+ 
+- Si un message n'est pas envoyé, une erreur s'affiche et le texte reste dans le champ.
+- Le formulaire est bloqué pendant l'envoi, pour éviter d'envoyer deux fois.
+- Les messages vides sont refusés, et la longueur est limitée à 1000 caractères.
+- Les requêtes s'arrêtent après 5 secondes, avec une erreur et un bouton pour réessayer.
+- Un utilisateur ne peut pas ouvrir une conversation entre d'autres personnes.
+- Si une conversation existe déjà avec quelqu'un, elle s'ouvre au lieu d'en créer une deuxième.
+ 
+## Quand le serveur plante
+ 
+- Un message explique que le problème vient des serveurs, avec un bouton pour réessayer.
+- Ce qui est déjà chargé reste à l'écran.
+- L'application réessaie automatiquement et revient à la normale quand le serveur répond.
+ 
+## Sécurité
+ 
+- J'ai mis à jour Next.js de la version 15.2.2 à la 15.5.31, car la version de départ avait des failles critiques. Je suis resté sur la version 15 pour éviter les changements majeurs.
+- `overrides` dans `package.json` impose une version corrigée de PostCSS, car Next.js 15 en installe une ancienne.
+- J'ai lancé `npm audit fix` pour mettre à jour les autres paquets sans changement majeur (surtout les outils de lint).
+- `npm audit --omit=dev` ne trouve aucune faille dans ce qui est mis en ligne. Celles qui restent viennent d'outils de développement, comme `jest-environment-jsdom`. Je n'ai pas utilisé `npm audit fix --force`, car il installe des versions majeures qui peuvent casser le projet.
+ 
+## Performance
+ 
+- Les conversations sont chargées une seule fois et partagées entre toutes les pages avec un contexte React. Avant, chaque page les rechargeait.
+- Les données ne sont plus actualisées quand l'utilisateur est sur un autre onglet.
+- Aucune librairie ajoutée dans l'application : environ 118 ko de JavaScript au premier chargement, surtout React et Next.js.
+ 
+## Tests
+ 
+- Pages : liste, messages, envoi, erreurs, nouvelle conversation.
+- `useFetch` : panne du serveur, onglet caché, départ de la page.
+- La CI vérifie les failles, puis lance le lint, les tests et le build à chaque push.
+ 
+## Changements dans le faux serveur
+ 
+- Le middleware ne lisait `db.json` qu'une seule fois, donc les nouvelles conversations n'apparaissaient jamais. Il lit maintenant le fichier à chaque requête.
+- J'ai ajouté deux utilisatres (Nicolas et Nathalie), car Thibaut avait déjà une conversation avec tout le monde.
+- json-server enregistre seulement ce qu'il reçoit, donc j'envoie plus de champs que dans le swagger.
+- Le serveur ne met pas à jour `lastMessageTimestamp`, donc la date dans la liste ne change pas après un nouveau message.
+ 
+## Améliorations possibles
+ 
+- Une vraie authentification : `GET /messages/:id` répond à n'importe qui, et `GET /users` renvoie les tokens. Cela doit être corrigé dans l'API.
+- La pagination : l'API renvoie tout en une fois.
+- Des WebSockets au lieu d'une actualisation toutes les 5 secondes.
+- Des tests de bout en bout dans un vrai navigateur, avec Playwright ou Cypress.
+- Attendre de plus en plus longtemps entre deux essais quand les serveurs sont en panne, pour les aider à redémarrer.

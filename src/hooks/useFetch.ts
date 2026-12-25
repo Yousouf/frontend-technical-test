@@ -16,7 +16,10 @@ export const useFetch = <T>(load: () => Promise<T>, refreshInterval: number) => 
 
   useEffect(() => {
     refresh()
-    const timer = setInterval(refresh, refreshInterval)
+    const timer = setInterval(() => {
+      // no requests when the user is on another tab
+      if (!document.hidden) refresh()
+    }, refreshInterval)
     return () => clearInterval(timer)
   }, [refresh, refreshInterval])
 
