@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useFetch } from '../hooks/useFetch'
 import styles from '../styles/Conversation.module.css'
 import type { Message } from '../types/message'
-import MessageList from './MessageList'
+import ErrorMessage from './ErrorMessage'
 import MessageForm from './MessageForm'
+import MessageList from './MessageList'
+import { useMessages } from '../hooks/useMessages'
 
 interface Props {
   conversationId: number
@@ -10,28 +12,24 @@ interface Props {
 }
 
 export default function Conversation({ conversationId, contactName }: Props) {
-  // undefined while loading
-  const [messages, setMessages] = useState<Message[]>()
-
-  useEffect(() => {
-    const loadMessages = async () => {
-      const response = await fetch(`http://localhost:3005/messages/${conversationId}`)
-      setMessages(await response.json())
-    }
-
-    loadMessages()
-  }, [conversationId])
-
-   const handleSent = (message: Message) => {
-    setMessages((current = []) => [...current, message])
-  }
-
-  if (!messages) return <p className={styles.info}>Chargement...</p>
+   const { messages, hasError, refresh } = useMessages(conversationId)
 
   return (
     <>
-      <MessageList messages={messages} contactName={contactName} />
-      <MessageForm conversationId={conversationId} onSent={handleSent} />
+      {hasError && (
+        <ErrorMessage onRetry={refresh}>
+          Le serveur ne répond pas. Les derniers messages ne sont peut-être pas affichés.
+        </ErrorMessage>
+      )}
+
+      {!messages && !hasError && <p className={styles.info}>Chargement...</p>}
+
+      {messages && (
+        <>
+          <MessageList messages={messages} contactName={contactName} />
+          <MessageForm conversationId={conversationId} onSent={refresh} />
+        </>
+      )}
     </>
   )
 }

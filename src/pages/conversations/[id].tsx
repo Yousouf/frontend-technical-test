@@ -7,18 +7,20 @@ import styles from '../../styles/Conversation.module.css'
 import { getContact } from '../../utils/getContact'
 import { getLoggedUserId } from '../../utils/getLoggedUserId'
 import Conversation from '../../components/Conversation'
+import ErrorMessage from '../../components/ErrorMessage'
 
 export default function ConversationPage() {
   const router = useRouter()
   const conversationId = Number(router.query.id)
-  const conversations = useConversations()
+  const { conversations, hasError, refresh } = useConversations()
 
   // undefined if the user is not in this conversation
   const conversation = conversations?.find(({ id }) => id === conversationId)
   const contact = conversation && getContact(conversation, getLoggedUserId())
 
   return (
-    <Layout conversations={conversations} selectedId={conversationId}>
+    <Layout conversations={conversations} hasError={hasError}
+      onRetry={refresh} selectedId={conversationId}>
       <div className={styles.header}>
         <Link href="/" className={styles.back} aria-label="Retour aux conversations">
           ←
@@ -31,7 +33,10 @@ export default function ConversationPage() {
         )}
       </div>
 
-      {!conversations && <p className={styles.info}>Chargement...</p>}
+      {!conversations && !hasError && <p className={styles.info}>Chargement...</p>}
+      {!conversations && hasError && (
+        <ErrorMessage onRetry={refresh}>Le serveur ne répond pas.</ErrorMessage>
+      )}
       {conversations && !conversation && (
         <p className={styles.info}>Cette conversation n’existe pas</p>
       )}

@@ -4,6 +4,7 @@
   padding: 12px 24px;
   border-top: 1px solid var(--line);
   background: white;
+  flex-wrap: wrap;
 }
 
 .input {
@@ -37,4 +38,9 @@
   background: var(--mist);
   color: var(--muted);
   cursor: default;
+}
+.error {
+  width: 100%;
+  margin: 0;
+  color: #b3261e;
 }

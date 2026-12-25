@@ -1,0 +1,21 @@
+.error {
+  margin: 12px 24px;
+  padding: 12px 16px;
+  border-radius: var(--corner);
+  background: var(--orange-soft);
+}
+
+.text {
+  margin: 0;
+}
+
+.button {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: bold;
+  text-decoration: underline;
+  cursor: pointer;
+}
