@@ -1,0 +1,31 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 68px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--line);
+  background: white;
+}
+
+.name {
+  margin: 0;
+  font-size: 20px;
+}
+
+.back {
+  padding: 10px;
+  font-size: 20px;
+}
+
+.info {
+  margin: auto;
+  color: var(--muted);
+}
+
+/* desktop: the list is always visible, no need to go back */
+@media (min-width: 768px) {
+  .back {
+    display: none;
+  }
+}

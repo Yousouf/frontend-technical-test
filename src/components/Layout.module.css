@@ -1,0 +1,59 @@
+.listView,
+.conversationView {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.header {
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.header img {
+  display: block;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.title {
+  margin: 0;
+  padding: 20px 24px 12px;
+  font-size: 28px;
+}
+
+/* mobile: only the list */
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--mist);
+}
+
+/* mobile: the list or the conversation */
+@media (max-width: 767px) {
+  .listView .content,
+  .conversationView .list,
+  .conversationView .header {
+    display: none;
+  }
+}
+
+/* desktop: the list on the left, the conversation on the right */
+@media (min-width: 768px) {
+  .list {
+    width: 380px;
+    border-right: 1px solid var(--line);
+  }
+}
