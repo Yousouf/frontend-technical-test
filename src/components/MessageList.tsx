@@ -23,7 +23,13 @@ export default function MessageList({ messages, contactName }: Props) {
   const sortedMessages = [...messages].sort((a, b) => a.timestamp - b.timestamp)
 
   return (
-    <div ref={listRef} className={styles.list}>
+    <div
+      ref={listRef}
+      className={styles.list}
+      role="log"
+      aria-label={`Messages avec ${contactName}`}
+      tabIndex={0}
+    >
       {messages.length === 0 && <p className={styles.empty}>Aucun message</p>}
 
       {sortedMessages.map((message, index) => {
