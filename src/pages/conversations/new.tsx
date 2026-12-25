@@ -66,7 +66,7 @@ export default function NewConversationPage() {
       )}
 
       {hasUsersError && (
-        <ErrorMessage onRetry={refreshUsers}>Le serveur ne répond pas.</ErrorMessage>
+        <ErrorMessage onRetry={refreshUsers}>La liste des membres est indisponible.</ErrorMessage>
       )}
 
       {!users && !hasUsersError && <p className={styles.info}>Chargement...</p>}

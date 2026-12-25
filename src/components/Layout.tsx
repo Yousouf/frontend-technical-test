@@ -37,7 +37,7 @@ export default function Layout({ conversations = [], selectedId, hasError, onRet
           </Link>
           {hasError && (
             <ErrorMessage onRetry={onRetry}>
-              Le serveur ne répond pas. Vos conversations ne sont peut-être pas à jour.
+              Vos conversations ne sont peut-être pas à jour.
             </ErrorMessage>
           )}
           <ConversationList conversations={conversations} selectedId={selectedId} />

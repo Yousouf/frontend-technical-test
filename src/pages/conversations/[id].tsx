@@ -35,7 +35,7 @@ export default function ConversationPage() {
 
       {!conversations && !hasError && <p className={styles.info}>Chargement...</p>}
       {!conversations && hasError && (
-        <ErrorMessage onRetry={refresh}>Le serveur ne répond pas.</ErrorMessage>
+        <ErrorMessage onRetry={refresh}>La conversation ne peut pas s’afficher.</ErrorMessage>
       )}
       {conversations && !conversation && (
         <p className={styles.info}>Cette conversation n’existe pas</p>

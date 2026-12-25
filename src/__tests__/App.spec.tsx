@@ -46,7 +46,7 @@ describe('HomePage', () => {
     mockedApi.getConversations.mockRejectedValueOnce(new Error('Error 503'))
     render(<HomePage />)
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Réessayer' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Réessayer maintenant' }))
 
     expect(await screen.findByText('Jeremie')).toBeInTheDocument()
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()

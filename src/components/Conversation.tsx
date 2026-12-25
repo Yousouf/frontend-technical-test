@@ -16,7 +16,7 @@ export default function Conversation({ conversationId, contactName }: Props) {
     <>
       {hasError && (
         <ErrorMessage onRetry={refresh}>
-          Le serveur ne répond pas. Les derniers messages ne sont peut-être pas affichés.
+          Les derniers messages ne sont peut-être pas affichés.
         </ErrorMessage>
       )}
 
