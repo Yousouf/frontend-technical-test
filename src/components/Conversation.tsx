@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import styles from '../styles/Conversation.module.css'
 import type { Message } from '../types/message'
 import MessageList from './MessageList'
+import MessageForm from './MessageForm'
 
 interface Props {
   conversationId: number
@@ -21,7 +22,16 @@ export default function Conversation({ conversationId, contactName }: Props) {
     loadMessages()
   }, [conversationId])
 
+   const handleSent = (message: Message) => {
+    setMessages((current = []) => [...current, message])
+  }
+
   if (!messages) return <p className={styles.info}>Chargement...</p>
 
-  return <MessageList messages={messages} contactName={contactName} />
+  return (
+    <>
+      <MessageList messages={messages} contactName={contactName} />
+      <MessageForm conversationId={conversationId} onSent={handleSent} />
+    </>
+  )
 }
