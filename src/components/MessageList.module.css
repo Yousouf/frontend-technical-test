@@ -1,0 +1,50 @@
+.list {
+  flex: 1;
+  padding: 16px 24px;
+  overflow-y: auto;
+}
+
+.empty,
+.day {
+  margin: 16px 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.mine,
+.theirs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.mine {
+  align-items: flex-end;
+}
+
+.bubble {
+  max-width: 80%;
+  margin: 4px 0;
+  padding: 10px 16px;
+  border-radius: 20px 20px 20px 2px;
+  background: white;
+  overflow-wrap: anywhere;
+}
+
+.mine .bubble {
+  border-radius: 20px 20px 2px 20px;
+  background: var(--ink);
+  color: white;
+}
+
+.author,
+.time {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.author {
+  font-weight: 600;
+}

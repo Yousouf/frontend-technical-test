@@ -5,3 +5,9 @@ export const formatDate = (timestamp: number): string =>
     month: 'short',
     year: 'numeric',
   })
+
+export const formatTime = (timestamp: number): string =>
+  new Date(timestamp * 1000).toLocaleTimeString('fr-FR', {
+    hour: '2-digit',
+    minute: '2-digit',
+  })

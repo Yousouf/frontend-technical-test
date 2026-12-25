@@ -6,6 +6,7 @@ import { useConversations } from '../../hooks/useConversations'
 import styles from '../../styles/Conversation.module.css'
 import { getContact } from '../../utils/getContact'
 import { getLoggedUserId } from '../../utils/getLoggedUserId'
+import Conversation from '../../components/Conversation'
 
 export default function ConversationPage() {
   const router = useRouter()
@@ -34,7 +35,13 @@ export default function ConversationPage() {
       {conversations && !conversation && (
         <p className={styles.info}>Cette conversation n’existe pas</p>
       )}
-      {conversation && <p className={styles.info}>Les messages seront ici</p>}
+      {contact && (
+        <Conversation
+            key={conversationId}
+            conversationId={conversationId}
+            contactName={contact.nickname}
+        />
+      )}
     </Layout>
   )
 }
