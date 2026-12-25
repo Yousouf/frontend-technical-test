@@ -1,6 +1,4 @@
-import { useFetch } from '../hooks/useFetch'
 import styles from '../styles/Conversation.module.css'
-import type { Message } from '../types/message'
 import ErrorMessage from './ErrorMessage'
 import MessageForm from './MessageForm'
 import MessageList from './MessageList'

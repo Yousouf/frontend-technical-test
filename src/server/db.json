@@ -23,6 +23,14 @@
       "senderId": 4,
       "senderNickname": "Elodie",
       "lastMessageTimestamp": 1625648667
+    },
+    {
+      "senderId": 1,
+      "senderNickname": "Thibaut",
+      "recipientId": 5,
+      "recipientNickname": "Nicolas",
+      "lastMessageTimestamp": 1798228704,
+      "id": 4
     }
   ],
   "messages": [
@@ -74,6 +82,13 @@
       "timestamp": 1798215144,
       "body": "Ceci est un message de test 2",
       "id": 7
+    },
+    {
+      "conversationId": 4,
+      "authorId": 1,
+      "timestamp": 1798228738,
+      "body": "message de test pour la creation d'une nouvelle conversation",
+      "id": 8
     }
   ],
   "users": [
@@ -95,6 +110,16 @@
     {
       "id": 4,
       "nickname": "Elodie",
+      "token": "xxxx"
+    },
+    {
+      "id": 5,
+      "nickname": "Nicolas",
+      "token": "xxxx"
+    },
+    {
+      "id": 6,
+      "nickname": "Nathalie",
       "token": "xxxx"
     }
   ]

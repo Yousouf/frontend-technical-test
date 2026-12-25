@@ -6,7 +6,7 @@ export default function HomePage() {
   const { conversations, hasError, refresh } = useConversations()
 
   return (
-    <Layout conversations={conversations} hasError={hasError} onRetry={refresh}>
+    <Layout conversations={conversations} hasError={hasError} onRetry={refresh} isHome>
       <p className={styles.info}>Choisissez une conversation</p>
     </Layout>
   )

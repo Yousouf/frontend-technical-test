@@ -1,5 +1,6 @@
 import type { Conversation } from '../types/conversation'
 import type { Message } from '../types/message'
+import type { User } from '../types/user'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3005'
 const TIMEOUT = 5000
@@ -30,3 +31,8 @@ export const getMessages = (conversationId: number) => get<Message[]>(`/messages
 // json-server saves only what we send, so we need more fields than in the swagger
 export const sendMessage = (message: Omit<Message, 'id'>) =>
   post<{ id: number }>(`/messages/${message.conversationId}`, message)
+
+export const getUsers = () => get<User[]>('/users')
+
+export const createConversation = (conversation: Omit<Conversation, 'id'>) =>
+  post<{ id: number }>(`/conversations/${conversation.senderId}`, conversation)

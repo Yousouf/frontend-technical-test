@@ -22,6 +22,37 @@
   margin: auto;
   color: var(--muted);
 }
+.error {
+  margin: 16px 24px 0;
+  color: #b3261e;
+}
+
+.users {
+  margin: 0;
+  padding: 16px 24px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 12px;
+  border: 0;
+  border-radius: var(--corner);
+  background: white;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.user:hover {
+  background: var(--orange-soft);
+}
 
 /* desktop: the list is always visible, no need to go back */
 @media (min-width: 768px) {
