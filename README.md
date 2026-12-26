@@ -56,7 +56,6 @@ npm test
 ## Tests
  
 - Pages : liste, messages, envoi, erreurs, nouvelle conversation.
-- `useFetch` : panne du serveur, onglet caché, départ de la page.
 - La CI vérifie les failles, puis lance le lint, les tests et le build à chaque push.
  
 ## Changements dans le faux serveur

@@ -13,4 +13,7 @@ jobs:
       with:
         node-version-file: '.nvmrc'
     - run: npm ci
+    - run: npm audit --omit=dev --audit-level=high # failles graves ?
+    - run: npm run lint # code propre ?
     - run: npm test
+    - run: npm run build # l'application se construit ?
