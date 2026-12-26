@@ -12,7 +12,7 @@ interface Props {
   conversations?: Conversation[]
   selectedId?: number
   hasError: boolean
-  onRetry: () => void
+  onRetry: () => Promise<void>
   children: ReactNode,
   isHome?: boolean
 }
